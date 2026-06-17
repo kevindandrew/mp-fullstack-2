@@ -2,70 +2,70 @@ import { Router } from "express";
 
 const router = Router();
 
-interface Estudiante {
+interface Student {
   id: number;
-  nombre: string;
+  name: string;
   email: string;
   bootcamp: string;
 }
 
-let estudiantes: Estudiante[] = [];
+let students: Student[] = [];
 
 router.get("/", (req, res) => {
   // #swagger.description = 'Obtiene la lista de estudiantes'
   const { bootcamp } = req.query;
   if (bootcamp && typeof bootcamp === "string") {
-    const filtrados = estudiantes.filter((est) => est.bootcamp == bootcamp);
-    res.json(filtrados);
+    const filtered = students.filter((s) => s.bootcamp === bootcamp);
+    res.json(filtered);
     return;
   }
-  res.json(estudiantes);
+  res.json(students);
 });
+
 router.post("/", (req, res) => {
   // #swagger.description = 'Crea un nuevo estudiante'
-  const { nombre, email, bootcamp } = req.body;
-  if (!nombre || !email || !bootcamp) {
-    res.status(400).json({ error: "nombre, email y bootcamp son requeridos" });
+  const { name, email, bootcamp } = req.body;
+  if (!name || !email || !bootcamp) {
+    res.status(400).json({ error: "name, email and bootcamp are required" });
     return;
   }
-  const nuevoEstudiante: Estudiante = {
-    id: estudiantes.length + 1,
-    nombre,
+  const newStudent: Student = {
+    id: students.length + 1,
+    name,
     email,
     bootcamp,
   };
-  estudiantes.push(nuevoEstudiante);
-  res.status(201).json(nuevoEstudiante);
+  students.push(newStudent);
+  res.status(201).json(newStudent);
 });
 
 router.put("/:id", (req, res) => {
   // #swagger.description = 'Actualiza un estudiante ya existente'
   const id = parseInt(req.params.id);
-  const { nombre, email, bootcamp } = req.body;
-  const index = estudiantes.findIndex((est) => est.id === id);
-  // buscamos q ese chavo exista
+  const { name, email, bootcamp } = req.body;
+  const index = students.findIndex((s) => s.id === id);
   if (index === -1) {
-    res.status(404).json({ error: "estudiante no encontrado" });
+    res.status(404).json({ error: "Student not found" });
     return;
   }
-  // Todos los campos deben estar si o si
-  if (!nombre || !email || !bootcamp) {
-    res.status(400).json({ error: "nombre, email y bootcamp son requeridos" });
+  if (!name || !email || !bootcamp) {
+    res.status(400).json({ error: "name, email and bootcamp are required" });
     return;
   }
-  estudiantes[index] = { id, nombre, email, bootcamp };
-  res.json(estudiantes[index]);
+  students[index] = { id, name, email, bootcamp };
+  res.json(students[index]);
 });
+
 router.delete("/:id", (req, res) => {
   // #swagger.description = 'Elimina un estudiante existente'
   const id = parseInt(req.params.id);
-  const index = estudiantes.findIndex((est) => est.id === id);
-  // buscamos q ese chavo exista
+  const index = students.findIndex((s) => s.id === id);
   if (index === -1) {
-    res.status(404).json({ error: "estudiante no encontrado" });
+    res.status(404).json({ error: "Student not found" });
     return;
   }
-  estudiantes = estudiantes.filter((est) => est.id !== id);
-  res.status(200).json({ message: "Estudiante eliminado correctamente" });
+  students = students.filter((s) => s.id !== id);
+  res.status(200).json({ message: "Student deleted successfully" });
 });
+
 export default router;

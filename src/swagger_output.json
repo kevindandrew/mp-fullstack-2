@@ -21,7 +21,7 @@
         }
       }
     },
-    "/api/estudiantes/": {
+    "/api/students/": {
       "get": {
         "description": "Obtiene la lista de estudiantes",
         "parameters": [
@@ -46,7 +46,7 @@
             "schema": {
               "type": "object",
               "properties": {
-                "nombre": {
+                "name": {
                   "example": "any"
                 },
                 "email": {
@@ -69,7 +69,7 @@
         }
       }
     },
-    "/api/estudiantes/{id}": {
+    "/api/students/{id}": {
       "put": {
         "description": "Actualiza un estudiante ya existente",
         "parameters": [
@@ -85,7 +85,7 @@
             "schema": {
               "type": "object",
               "properties": {
-                "nombre": {
+                "name": {
                   "example": "any"
                 },
                 "email": {
